@@ -71,6 +71,15 @@ describe('cache-utils', () => {
     });
   });
 
+  it('getCommandOutputNotEmpty throws when command output is empty', async () => {
+    getCommandOutputSpy.mockResolvedValueOnce('');
+
+    await expect(
+      utils.getCommandOutputNotEmpty('tool --version', 'Fallback error')
+    ).rejects.toThrow('Fallback error');
+    expect(getCommandOutputSpy).toHaveBeenCalledWith('tool --version', undefined);
+  });
+
   it('isCacheFeatureAvailable for GHES is false', () => {
     isFeatureAvailable.mockImplementation(() => false);
     process.env['GITHUB_SERVER_URL'] = 'https://www.test.com';
